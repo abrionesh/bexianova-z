@@ -1,0 +1,59 @@
+{
+  "_simulado": true,
+  "_aviso": "Datos inventados para pruebas. No corresponden a ninguna cuenta real.",
+  "cuentas": [
+    {
+      "id": "sim-cuenta-001",
+      "negocioId": "00000000-0000-4000-8000-000000000001",
+      "proveedor": "instagram",
+      "cuentaIdExterno": "sim-ig-001",
+      "nombreVisible": "bar_la_esquina_simulado",
+      "modo": "simulado",
+      "estado": "conectada",
+      "permisosConcedidos": ["publicar"],
+      "tokenRef": "sim://token-ref-001",
+      "conectadaEn": "2026-12-05T12:00:00Z"
+    },
+    {
+      "id": "sim-cuenta-002",
+      "negocioId": "00000000-0000-4000-8000-000000000001",
+      "proveedor": "facebook",
+      "cuentaIdExterno": "sim-fb-001",
+      "nombreVisible": "Bar La Esquina (simulado)",
+      "modo": "simulado",
+      "estado": "conectada",
+      "permisosConcedidos": ["publicar"],
+      "tokenRef": "sim://token-ref-002",
+      "conectadaEn": "2026-12-05T12:00:00Z"
+    },
+    {
+      "id": "sim-cuenta-003",
+      "negocioId": "00000000-0000-4000-8000-000000000002",
+      "proveedor": "instagram",
+      "cuentaIdExterno": "sim-ig-002",
+      "nombreVisible": "otro_negocio_simulado",
+      "modo": "real",
+      "estado": "conectada",
+      "permisosConcedidos": ["publicar"],
+      "tokenRef": "sim://token-ref-003",
+      "conectadaEn": "2026-12-05T12:00:00Z",
+      "_nota": "Modo real sin autorización registrada: debe devolver MODO_NO_PERMITIDO (CT-PUB-06)."
+    }
+  ],
+  "propuestaAprobada": {
+    "propuestaId": "sim-propuesta-001",
+    "negocioId": "00000000-0000-4000-8000-000000000001",
+    "version": 2,
+    "aprobadaEn": "2026-12-05T13:00:00Z",
+    "aprobadaPor": "sim-usuario-001",
+    "texto": "Esta semana, menú del día con producto de temporada.",
+    "activos": [
+      {
+        "tipo": "imagen",
+        "url": "https://ejemplo.invalid/imagen-sim-001.jpg",
+        "formato": "jpeg",
+        "textoAlternativo": "Plato del día sobre una mesa de madera"
+      }
+    ]
+  }
+}
