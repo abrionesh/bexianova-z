@@ -1,0 +1,33 @@
+# Dependencias
+node_modules/
+
+# Compilados
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Entornos y secretos (nunca en el historial; la plantilla es .env.example)
+.env
+.env.*
+!.env.example
+
+# Bases de datos locales del sandbox
+.cache/pg/
+
+# Registros y temporales
+*.log
+tmp/
+coverage/
+
+# Sistema
+.DS_Store
+
+# Directorio por defecto de embedded-postgres si algún script no fija databaseDir
+data/
+
+# Artefactos de build y de pruebas
+.cache/
+apps/web/.next/
+test-results/
+playwright-report/
+*.tsbuildinfo

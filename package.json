@@ -1,0 +1,49 @@
+{
+  "name": "bexia",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BexIA — monorepo del MVP (monolito modular con workers). Ver docs/adr/ADR-001.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "lint": "eslint .",
+    "formato": "prettier --check .",
+    "formato:corregir": "prettier --write .",
+    "construir:paquetes": "npm run build --workspace @bexia/dominio --workspace @bexia/compartido --workspace @bexia/adaptadores --workspace @bexia/ui",
+    "tipos": "npm run tipos --workspaces --if-present",
+    "test": "npm run construir:paquetes && npm run test:unidad && npm run test:integracion",
+    "test:unidad": "vitest run --project unidad",
+    "test:integracion": "vitest run --project integracion",
+    "migrar": "node --env-file-if-exists=.env scripts/migrar.mjs",
+    "db:local": "node --env-file-if-exists=.env infra/scripts/sandbox/db-local.mjs",
+    "dev:api": "npm run dev --workspace @bexia/api",
+    "dev:web": "npm run dev --workspace @bexia/web",
+    "build": "npm run build --workspaces --if-present",
+    "ci:local": "npm run construir:paquetes && npm run lint && npm run tipos && npm run test:unidad && npm run test:integracion",
+    "test:e2e": "npm run test:e2e --workspace @bexia/web",
+    "ci:completo": "npm run ci:local && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "@types/node": "^24.0.0",
+    "embedded-postgres": "^17.5.0-beta.15",
+    "eslint": "^9.20.0",
+    "eslint-config-prettier": "^10.0.0",
+    "node-pg-migrate": "^7.9.0",
+    "prettier": "^3.5.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.24.0",
+    "vitest": "^3.0.0"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.5"
+  }
+}
