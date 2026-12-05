@@ -1,0 +1,63 @@
+services:
+  # T-S1-011 · PostgreSQL 16 con volumen persistente y healthcheck.
+  base-datos:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: bexia
+      POSTGRES_PASSWORD: bexia
+      POSTGRES_DB: bexia
+    ports:
+      - '5432:5432'
+    volumes:
+      - datos_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U bexia -d bexia']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # T-S1-011 · Redis 7 (colas en el Sprint 3; límites centralizados después).
+  cache:
+    image: redis:7-alpine
+    ports:
+      - '6379:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # T-S1-002 · API: la imagen se construye desde la raíz del monorepo.
+  api:
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    environment:
+      NODE_ENV: produccion
+      PUERTO: '3000'
+      DATABASE_URL: postgresql://bexia:bexia@base-datos:5432/bexia
+      REDIS_URL: redis://cache:6379
+      SESSION_SECRET: cambia-esto-en-el-gestor-de-secretos-32-bytes
+      CSRF_SECRET: cambia-esto-tambien-en-el-gestor-32-bytes
+    ports:
+      - '3000:3000'
+    depends_on:
+      base-datos:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+
+  # T-S1-002 · Web móvil primero (Next.js).
+  web:
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:3000
+    ports:
+      - '3001:3000'
+    depends_on:
+      - api
+
+volumes:
+  datos_pg:
