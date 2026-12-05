@@ -1,0 +1,27 @@
+{
+  "name": "@bexia/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "tipos": "tsc --noEmit -p tsconfig.json",
+    "dev": "tsx watch src/servidor.ts",
+    "arrancar": "node dist/servidor.js",
+    "promover-admin": "node --env-file-if-exists=../../.env --import tsx scripts/promover-admin.ts"
+  },
+  "dependencies": {
+    "@bexia/adaptadores": "*",
+    "@bexia/compartido": "*",
+    "@bexia/dominio": "*",
+    "@fastify/cors": "^11.4.3",
+    "fastify": "^5.2.0",
+    "pg": "^8.13.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.11.0"
+  }
+}
