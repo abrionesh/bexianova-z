@@ -1,0 +1,308 @@
+:root {
+  color-scheme: light dark;
+  --tinta: #1a2330;
+  --acento: #b06a3e;
+  --fondo: #f8f0eb;
+  --tarjeta: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  background: var(--fondo);
+  color: var(--tinta);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+main {
+  width: 100%;
+  max-width: 34rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 6vw, 2.25rem);
+  line-height: 1.15;
+}
+
+p,
+li {
+  font-size: clamp(0.95rem, 3.5vw, 1.05rem);
+  line-height: 1.55;
+}
+
+.tarjeta {
+  background: var(--tarjeta);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.aviso {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* ── Componentes del Sprint 1 (móvil primero: 375 px) ── */
+
+.cabecera-pantalla {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 1.5rem;
+}
+
+.cabecera-pantalla h1 {
+  font-size: clamp(1.35rem, 6vw, 1.9rem);
+}
+
+.subtitulo {
+  color: var(--tinta-suave, #4b5563);
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.tarjeta h2 {
+  font-size: 1.05rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.campo label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.entrada,
+select.entrada {
+  min-height: 48px;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  border: 1px solid #c7b8ad;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--tinta);
+  width: 100%;
+}
+
+.entrada:focus-visible,
+.boton:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #8a4b22;
+  outline-offset: 2px;
+}
+
+.ayuda {
+  font-size: 0.85rem;
+  color: #5b6472;
+}
+
+.error-campo {
+  font-size: 0.9rem;
+  color: #a12622;
+  font-weight: 600;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.6rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  border: 1px solid #8a4b22;
+  background: var(--acento);
+  color: #fff;
+  cursor: pointer;
+  text-align: center;
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.boton-secundario {
+  background: transparent;
+  color: #7a4a2b;
+}
+
+.acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.acciones-columna {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: stretch;
+}
+
+.linea-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: 0.92rem;
+}
+
+a {
+  color: #7a4a2b;
+  text-underline-offset: 2px;
+}
+
+.aviso-caja {
+  border-radius: 0.5rem;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.aviso-exito {
+  background: #e7f4ec;
+  border: 1px solid #1b6e3d;
+  color: #14532d;
+}
+
+.aviso-error {
+  background: #fdecec;
+  border: 1px solid #a12622;
+  color: #7f1d1d;
+}
+
+.aviso-info {
+  background: #eaf2fb;
+  border: 1px solid #2c5f9e;
+  color: #1e3a5f;
+}
+
+.aviso-titulo {
+  font-weight: 700;
+}
+
+.aviso-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.casilla {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.95rem;
+}
+
+.casilla input {
+  min-width: 24px;
+  min-height: 24px;
+  margin-top: 0.15rem;
+}
+
+.lista-sesiones,
+.lista-consentimientos,
+.lista-sin-estilo {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.elemento-sesion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border: 1px solid #e2d6cb;
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.92rem;
+}
+
+.elemento-sesion .meta {
+  color: #5b6472;
+  font-size: 0.85rem;
+}
+
+.etiqueta-estado {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  background: #ece3da;
+  color: #4b3a2f;
+}
+
+.etiqueta-estado.activa {
+  background: #e7f4ec;
+  color: #14532d;
+}
+
+.cargando {
+  color: #5b6472;
+}
+
+.texto-legal {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.pie-pantalla {
+  padding-bottom: 1.5rem;
+  text-align: center;
+  color: #5b6472;
+  font-size: 0.85rem;
+}
+
+@media (min-width: 640px) {
+  .acciones {
+    flex-direction: row;
+  }
+}
