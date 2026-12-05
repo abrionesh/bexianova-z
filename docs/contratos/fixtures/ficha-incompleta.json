@@ -1,0 +1,21 @@
+{
+  "_simulado": true,
+  "_aviso": "Datos inventados para pruebas. No corresponden a ningún negocio real.",
+  "negocioId": "00000000-0000-4000-8000-000000000001",
+  "ubicacionId": "sim-ubicacion-001",
+  "titulo": "Bar La Esquina (simulado)",
+  "categoriaPrincipal": "Bar",
+  "telefono": "+34 900 000 000",
+  "web": null,
+  "descripcion": null,
+  "direccion": {
+    "linea": "Calle Inventada 1",
+    "localidad": "Ciudad Ejemplo",
+    "provincia": "Provincia Ejemplo",
+    "codigoPostal": "00000"
+  },
+  "horarios": [],
+  "verificada": true,
+  "numeroFotos": 2,
+  "obtenidaEn": "2026-12-05T12:00:00Z"
+}
