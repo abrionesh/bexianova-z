@@ -1,0 +1,81 @@
+{
+  "_simulado": true,
+  "_aviso": "Datos inventados para pruebas. No contienen proveedores, precios ni topes reales.",
+  "enrutado": {
+    "redactar_post": {
+      "rapido": ["proveedor-simulado"],
+      "equilibrado": ["proveedor-simulado"],
+      "maxima": ["proveedor-simulado"]
+    },
+    "proveedoresHabilitados": ["proveedor-simulado"],
+    "proveedoresRealesAutorizados": false
+  },
+  "tareas": [
+    {
+      "id": "sim-tarea-001",
+      "negocioId": "00000000-0000-4000-8000-000000000001",
+      "tipo": "redactar_post",
+      "nivel": "rapido",
+      "entradaHash": "sim-hash-aaaa",
+      "estado": "hecha",
+      "proveedor": "proveedor-simulado",
+      "modelo": null,
+      "llamadaIA": false,
+      "reutilizada": false,
+      "resultado": "ok",
+      "codigoError": null,
+      "intentos": 1,
+      "iniciadaEn": "2026-12-05T12:00:00Z",
+      "finalizadaEn": "2026-12-05T12:00:01Z",
+      "duracionMs": 1000,
+      "tokensEntrada": null,
+      "tokensSalida": null,
+      "costeEstimadoEur": 0,
+      "costeRealEur": 0
+    },
+    {
+      "id": "sim-tarea-002",
+      "negocioId": "00000000-0000-4000-8000-000000000001",
+      "tipo": "redactar_post",
+      "nivel": "rapido",
+      "entradaHash": "sim-hash-aaaa",
+      "estado": "hecha",
+      "proveedor": "proveedor-simulado",
+      "modelo": null,
+      "llamadaIA": false,
+      "reutilizada": true,
+      "resultado": "ok",
+      "codigoError": null,
+      "intentos": 0,
+      "iniciadaEn": "2026-12-05T12:05:00Z",
+      "finalizadaEn": "2026-12-05T12:05:00Z",
+      "duracionMs": 5,
+      "tokensEntrada": null,
+      "tokensSalida": null,
+      "costeEstimadoEur": 0,
+      "costeRealEur": 0
+    },
+    {
+      "id": "sim-tarea-003",
+      "negocioId": "00000000-0000-4000-8000-000000000002",
+      "tipo": "responder_resena",
+      "nivel": "equilibrado",
+      "entradaHash": "sim-hash-bbbb",
+      "estado": "fallida",
+      "proveedor": "proveedor-simulado",
+      "modelo": null,
+      "llamadaIA": false,
+      "reutilizada": false,
+      "resultado": "rechazada_por_tope",
+      "codigoError": "TOPE_SUPERADO",
+      "intentos": 0,
+      "iniciadaEn": "2026-12-05T12:10:00Z",
+      "finalizadaEn": "2026-12-05T12:10:00Z",
+      "duracionMs": 2,
+      "tokensEntrada": null,
+      "tokensSalida": null,
+      "costeEstimadoEur": null,
+      "costeRealEur": null
+    }
+  ]
+}
