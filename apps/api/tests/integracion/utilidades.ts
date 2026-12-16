@@ -1,7 +1,8 @@
 // Utilidades de las pruebas de integración: aplicación con reloj falso
 // determinista, extracción de cookies y ayudantes de los flujos de identidad.
 import type { FastifyInstance } from 'fastify';
-import { EnviadorEmailsSimulado } from '@bexia/adaptadores';
+import { DescargadorWebFixtures, EnviadorEmailsSimulado, WEBS_PRUEBA } from '@bexia/adaptadores';
+import type { PuertoDescargadorWeb } from '@bexia/compartido';
 import { Pool } from 'pg';
 import { crearApp } from '../../src/index.js';
 import { BaseDatosPg } from '../../src/modulos/compartido/baseDatos.js';
@@ -17,9 +18,19 @@ export interface AppPrueba {
   pool: Pool;
 }
 
-export function crearAppPrueba(reloj: RelojFalso = new RelojFalso()): AppPrueba {
+export interface OpcionesAppPrueba {
+  /**
+   * Descargador del análisis web; por defecto, las webs de prueba con avance
+   * del reloj en los retardos simulados (timeout de 30 s determinista).
+   */
+  descargadorWeb?: PuertoDescargadorWeb;
+}
+
+export function crearAppPrueba(reloj: RelojFalso = new RelojFalso(), opciones?: OpcionesAppPrueba): AppPrueba {
   const pool = new Pool({ connectionString: URL_BASE_DATOS_PRUEBAS });
   const enviador = new EnviadorEmailsSimulado();
+  const descargadorWeb =
+    opciones?.descargadorWeb ?? new DescargadorWebFixtures(WEBS_PRUEBA, (ms) => reloj.avanzarMilisegundos(ms));
   const app = crearApp({
     entorno: 'prueba',
     version: '0.1.0-prueba',
@@ -27,6 +38,7 @@ export function crearAppPrueba(reloj: RelojFalso = new RelojFalso()): AppPrueba 
     baseDatos: new BaseDatosPg(pool),
     reloj,
     enviadorEmails: enviador,
+    descargadorWeb,
   });
   return { app, enviador, reloj, pool };
 }
