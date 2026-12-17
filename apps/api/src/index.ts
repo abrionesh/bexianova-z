@@ -4,12 +4,17 @@ import cors from '@fastify/cors';
 import cookie from '@fastify/cookie';
 import Fastify, { type FastifyInstance } from 'fastify';
 import {
+  AnalizadorWebSimulado,
+  DescargadorWebFixtures,
   EncriptadorContrasenasArgon2id,
   EnviadorEmailsSimulado,
   GeneradorTokensCrypto,
+  WEBS_PRUEBA,
 } from '@bexia/adaptadores';
 import type {
+  PuertoAnalizadorWeb,
   PuertoBaseDatos,
+  PuertoDescargadorWeb,
   PuertoEncriptadorContrasenas,
   PuertoEnviadorEmails,
   PuertoGeneradorTokens,
@@ -24,6 +29,8 @@ import { registrarRutasBandeja } from './modulos/compartido/bandeja.js';
 import { type DependenciasIdentidad } from './modulos/identidad/comunes.js';
 import { registrarRutasAuth } from './modulos/identidad/rutas-auth.js';
 import { registrarRutasCuenta } from './modulos/identidad/rutas-cuenta.js';
+import { type DependenciasNegocios } from './modulos/negocios/comunes.js';
+import { registrarRutasNegocios } from './modulos/negocios/rutas-negocios.js';
 
 export interface ConfiguracionApp {
   entorno: 'desarrollo' | 'prueba' | 'produccion';
@@ -42,6 +49,10 @@ export interface ConfiguracionApp {
   /** Por defecto el simulado (ADR-012): el proveedor real es PD-04, Sprint 3. */
   enviadorEmails?: PuertoEnviadorEmails;
   encriptador?: PuertoEncriptadorContrasenas;
+  /** Descargador del análisis web; por defecto fixtures de prueba. */
+  descargadorWeb?: PuertoDescargadorWeb;
+  /** Analizador del perfil; por defecto el simulado, sin llamada a IA. */
+  analizadorWeb?: PuertoAnalizadorWeb;
 }
 
 interface ErrorConEstado {
@@ -137,6 +148,16 @@ export function crearApp(config: ConfiguracionApp): FastifyInstance {
   };
   registrarRutasAuth(app, identidad);
   registrarRutasCuenta(app, identidad);
+  // Análisis web de la fase 2: descargador de fixtures y adaptador simulado
+  // por defecto; el descargador de red real espera autorización expresa.
+  const negocios: DependenciasNegocios = {
+    baseDatos: config.baseDatos,
+    reloj: config.reloj ?? { ahora: () => new Date() },
+    descargadorWeb: config.descargadorWeb ?? new DescargadorWebFixtures(WEBS_PRUEBA),
+    analizadorWeb: config.analizadorWeb ?? new AnalizadorWebSimulado(),
+    entorno: config.entorno,
+  };
+  registrarRutasNegocios(app, negocios);
   // La bandeja del email simulado solo existe fuera de producción (ADR-012).
   if (config.entorno !== 'produccion') {
     registrarRutasBandeja(app, enviador);
